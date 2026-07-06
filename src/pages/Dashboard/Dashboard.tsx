@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { getTransactions } from '../../api/transactionApi';
 import SummaryCard from '../../components/SummaryCard/SummaryCard';
 import {
   CardsGrid,
@@ -11,9 +13,15 @@ import {
 } from './styles';
 import type { Transaction } from './types';
 
-const transactions: Transaction[] = [];
-
 function Dashboard() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+  useEffect(() => {
+    getTransactions().then((data) => {
+      setTransactions(data);
+    });
+  }, []);
+
   const income = transactions
     .filter((transaction) => transaction.typ === 'EINNAHME')
     .reduce((sum, transaction) => sum + transaction.betrag, 0);
